@@ -1,0 +1,50 @@
+get api key =https://aistudio.google.com/api-keys
+
+--------------feature----------------------------
+Seren
+An empathetic listener who comforts, validates feelings, and helps users feel heard in a safe, supportive space.
+
+Nova
+A practical wellness guide who gives coping tips, clear steps, and helpful advice to manage emotions and move forward.
+
+SEREN = AI chatbot for emotional support
+Nova = AI chatbot for practical wellness advice
+
+Right now, Elena and Jess are chatbots, not full AI agents.
+Why:
+   They receive a user message.
+   Backend builds a prompt.
+   Gemini generates a reply.
+   Reply is shown in the UI.
+
+They do not autonomously take actions, plan multi-step tasks, call many tools, update workflows, schedule things, or decide actions beyond generating a response.
+
+Currently : AI-powered chatbots
+
+They could become AI agents later if you add abilities like:
+   Reading journal history automatically
+   Creating wellness plans
+   Tracking user progress
+   Triggering reminders
+   Choosing tools/actions
+   Updating user profile or assessments based on conversation
+
+
+
+No, journal context is not currently being used in Elena or Jess.
+
+Queries: 
+1. Stress
+I feel overwhelmed with college work and I don’t know what to do.
+
+2.Sadness
+I’ve been feeling low lately and I don’t feel like talking to anyone.
+
+3. Anxiety
+I’m anxious before my exam and my thoughts are racing.
+
+4. Confusion
+I feel stuck in life and I don’t know what direction to take.
+
+5. Venting
+I had a bad day and I just want someone to hear me.
