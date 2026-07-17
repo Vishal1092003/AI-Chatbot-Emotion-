@@ -1,9 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "@/firebaseConfig";
 import CustomAlert from "@/components/ui/CustomAlert";
-import { Eye, EyeOff } from "lucide-react";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -16,14 +13,14 @@ export default function ForgotPassword() {
     setLoading(true);
     setAlertInfo({ message: "", type: "" });
 
-    try {
-      await sendPasswordResetEmail(auth, email);
-      setAlertInfo({ message: "Password reset link sent to your email.", type: "success" });
-    } catch (err) {
-      setAlertInfo({ message: err.message, type: "error" });
-    } finally {
+    setTimeout(() => {
+      setAlertInfo({
+        message:
+          "Password reset email is not configured for this local setup. Please contact the project admin to reset your password.",
+        type: "info",
+      });
       setLoading(false);
-    }
+    }, 500);
   };
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 via-blue-500 to-blue-700 px-4">

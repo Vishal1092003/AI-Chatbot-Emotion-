@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "@/firebaseConfig";
 import CustomAlert from "@/components/ui/CustomAlert";
 
 export default function ForgotPassword() {
@@ -16,21 +14,14 @@ export default function ForgotPassword() {
     setLoading(true);
     setAlertInfo({ message: "", type: "" });
 
-    try {
-      await sendPasswordResetEmail(auth, email);
+    setTimeout(() => {
       setAlertInfo({
         message:
-          "If an account exists with that email, a password reset link has been sent.",
-        type: "success",
+          "Password reset email is not configured for this local setup. Please contact the project admin to reset your password.",
+        type: "info",
       });
-    } catch (error) {
-      setAlertInfo({
-        message: error.message || "Something went wrong. Please try again.",
-        type: "error",
-      });
-    } finally {
       setLoading(false);
-    }
+    }, 500);
   };
 
   return (
