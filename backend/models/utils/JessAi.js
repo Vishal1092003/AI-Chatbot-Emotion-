@@ -9,9 +9,9 @@ dotenv.config();
 const userSessionFlags = new Map();
 
 const getGeminiModel = () => {
-  const apiKey = process.env.GEMINI_API_KEY_JESS || process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY_NOVA || process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    throw new Error("Missing GEMINI_API_KEY_JESS in backend .env");
+    throw new Error("Missing GEMINI_API_KEY_NOVA in backend .env");
   }
 
   const genAI = new GoogleGenerativeAI(apiKey);
